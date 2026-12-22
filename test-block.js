@@ -5,6 +5,8 @@
 // Moves persist in localStorage under the existing key
 // "exams-test-block-v1", so the owner's current list is preserved:
 // entries without a block (from the exams site) map to Test Block 1.
+// Tab ids are deterministic (title slug + home page + position on that
+// page), so a saved entry still matches its tab after a reload.
 // Content pages are empty shells for now, so the system scans on load
 // and observes for tabs added later.
 (function () {
@@ -32,8 +34,10 @@
   }
   function tabId(tab) {
     if (!tab.dataset.testBlockId) {
-      var summary = tab.querySelector('summary');
-      tab.dataset.testBlockId = slug(summary ? summary.textContent : tab.textContent) + '-' + Math.random().toString(36).slice(2, 7);
+      var page = homePageOf(tab);
+      var siblings = tabsOnPage(page);
+      var index = siblings.indexOf(tab);
+      tab.dataset.testBlockId = slug(tabTitle(tab)) + '--' + (page || 'unknown') + '-' + (index < 0 ? 0 : index);
     }
     return tab.dataset.testBlockId;
   }
