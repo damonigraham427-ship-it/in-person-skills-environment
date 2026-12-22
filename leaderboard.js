@@ -75,17 +75,13 @@
         if (status) status.textContent = 'No tests taken yet. Take a practice exam and it will appear here.';
         return;
       }
-      top.forEach(function (row, i) {
+      top.forEach(function (row) {
         var li = document.createElement('li');
-        var rank = document.createElement('span');
-        rank.className = 'leaderboard-rank';
-        rank.textContent = (i + 1) + '. ';
         var name = document.createElement('strong');
         name.textContent = titleFor(row.chapter, titles);
         var count = document.createElement('span');
         count.className = 'leaderboard-count';
         count.textContent = ' \u2014 Taken ' + row.count + (row.count === 1 ? ' time' : ' times');
-        li.appendChild(rank);
         li.appendChild(name);
         li.appendChild(count);
         list.appendChild(li);
