@@ -7,10 +7,8 @@
 (function () {
   'use strict';
   var ORDER_KEY = 'in-person-skills-page-order';
-  var DEFAULT_ORDER = ['page7', 'page8', 'page9', 'test-block-1', 'test-block-2', 'test-block-3', 'leaderboard'];
+  var DEFAULT_ORDER = ['page9','test-block-1','test-block-2','test-block-3','leaderboard'];
   var TITLES = {
-    'page7': 'Page 7',
-    'page8': 'Page 8',
     'page9': 'Page 9',
     'test-block-1': 'Test Block 1',
     'test-block-2': 'Test Block 2',
@@ -115,7 +113,7 @@
         tab.addEventListener('click', function () { showInner(container, tab.dataset.innerPage); });
       });
     });
-    var initial = 'page7';
+    var initial = 'page9';
     try {
       var requested = new URLSearchParams(window.location.search).get('page');
       if (requested && DEFAULT_ORDER.indexOf(requested) !== -1) initial = requested;

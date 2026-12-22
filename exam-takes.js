@@ -49,10 +49,15 @@
     });
   }
 
+  var renderTimer = null;
+  function scheduleRender() {
+    if (renderTimer) return;
+    renderTimer = setTimeout(function () { renderTimer = null; renderExamTakes(); }, 250);
+  }
   document.addEventListener('DOMContentLoaded', function () {
     renderExamTakes();
     if (window.MutationObserver) {
-      var observer = new MutationObserver(function () { renderExamTakes(); });
+      var observer = new MutationObserver(scheduleRender);
       observer.observe(document.body, { childList: true, subtree: true });
     }
   });
