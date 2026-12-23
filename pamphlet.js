@@ -9,7 +9,7 @@
   var ORDER_KEY = 'in-person-skills-page-order';
   var DEFAULT_ORDER = ['page9','leaderboard','zero-attempts'];
   var TITLES = {
-    'page9': 'Page 9',
+    'page9': 'In Person Skills',
     'leaderboard': 'Leaderboard',
     'zero-attempts': '0 Attempts'
   };
