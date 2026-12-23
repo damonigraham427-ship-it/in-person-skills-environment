@@ -7,15 +7,11 @@
 (function () {
   'use strict';
   var ORDER_KEY = 'in-person-skills-page-order';
-  var DEFAULT_ORDER = ['page9','test-block-1','test-block-2','test-block-3','leaderboard','zero-attempts','done'];
+  var DEFAULT_ORDER = ['page9','leaderboard','zero-attempts'];
   var TITLES = {
     'page9': 'Page 9',
-    'test-block-1': 'TB 1',
-    'test-block-2': 'TB 2',
-    'test-block-3': 'TB 3',
     'leaderboard': 'Leaderboard',
-    'zero-attempts': '0 Attempts',
-    'done': 'Done'
+    'zero-attempts': '0 Attempts'
   };
 
   function readOrder() {
